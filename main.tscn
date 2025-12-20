@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://6v637f03ojs2"]
+
+[ext_resource type="Script" uid="uid://c7oa8c51rjoqr" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://bgyh0vjy78bmg" path="res://card/card.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://ct4xccw0d32hq" path="res://card/cardResource.gd" id="3_lquwl"]
+[ext_resource type="Resource" uid="uid://chn6sb2fl404n" path="res://cards/attack.tres" id="4_7mycd"]
+[ext_resource type="Resource" uid="uid://lii3sha4yauo" path="res://cards/defense.tres" id="5_272bh"]
+
+[node name="main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+card_scene = ExtResource("2_0xm2m")
+cards = Array[ExtResource("3_lquwl")]([ExtResource("4_7mycd"), ExtResource("5_272bh")])
+
+[node name="CardsContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.5
+offset_top = -102.0
+offset_right = 180.5
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 1
