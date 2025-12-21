@@ -2,18 +2,18 @@
 
 [ext_resource type="Script" uid="uid://c80cee18m0y2o" path="res://card/card_view.gd" id="1_kikvd"]
 
-[node name="Card" type="Control"]
-custom_minimum_size = Vector2(100, 100)
-layout_mode = 3
-anchors_preset = 0
+[node name="Card" type="Button"]
+custom_minimum_size = Vector2(100, 150)
 offset_right = 100.0
-offset_bottom = 100.0
+offset_bottom = 150.0
+mouse_default_cursor_shape = 2
 script = ExtResource("1_kikvd")
 
 [node name="Panel" type="ColorRect" parent="."]
 layout_mode = 0
 offset_right = 100.0
-offset_bottom = 100.0
+offset_bottom = 150.0
+mouse_filter = 2
 color = Color(0.5904411, 0.59044117, 0.5904411, 1)
 
 [node name="TitleLabel" type="Label" parent="Panel"]
@@ -29,7 +29,7 @@ layout_mode = 0
 offset_left = 1.0
 offset_top = 21.0
 offset_right = 100.0
-offset_bottom = 99.0
+offset_bottom = 150.0
 theme_override_font_sizes/font_size = 10
 text = "teste"
 horizontal_alignment = 1

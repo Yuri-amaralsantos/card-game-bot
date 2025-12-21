@@ -1,5 +1,7 @@
-extends Control
+extends Button
 class_name CardView
+
+signal clicked
 
 @export var card: CardResource
 
@@ -8,8 +10,13 @@ class_name CardView
 @onready var description_label = $Panel/DescLabel
 
 func _ready():
+    pressed.connect(_on_pressed)
+
     if card:
         update_view()
+
+func _on_pressed():
+    clicked.emit()
 
 func update_view():
     title_label.text = card.name
