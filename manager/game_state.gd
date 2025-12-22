@@ -1,24 +1,27 @@
 extends Node
 class_name GameState
 
-signal hand_changed(hand: Array[CardResource])
+signal hand_changed(player_index: int, hand: Array[CardResource])
 
 const HAND_SIZE := 4
+const PLAYER := 0
+const BOT := 1
 
-@export var starting_deck: Array[CardResource]
+@export var card_database: CardDatabase
 
-var deck: Array[CardResource] = []
-var hand: Array[CardResource] = []
+var players: Array[PlayerState] = []
 
 func _ready():
-    deck = starting_deck.duplicate()
-    #deck.shuffle()
-    draw_until_full()
-    hand_changed.emit(hand)
+    assert(card_database, "CardDatabase não atribuído")
 
-func draw_until_full():
-    while hand.size() < HAND_SIZE and not deck.is_empty():
-        draw_card()
+    players.clear()
 
-func draw_card():
-    hand.append(deck.pop_front())
+    var player_state := PlayerState.new()
+    player_state.setup(card_database.get_starting_deck())
+    players.append(player_state)
+    hand_changed.emit(PLAYER, player_state.hand)
+
+    var bot_state := PlayerState.new()
+    bot_state.setup(card_database.get_starting_deck())
+    players.append(bot_state)
+    hand_changed.emit(BOT, bot_state.hand)

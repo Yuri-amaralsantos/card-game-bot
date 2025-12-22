@@ -1,12 +1,9 @@
-[gd_scene load_steps=2 format=3 uid="uid://cxe81t8b6eewp"]
-
-[ext_resource type="Script" uid="uid://dtpn0jgae36ov" path="res://player/player_view.gd" id="1_rkbax"]
+[gd_scene format=3 uid="uid://cxe81t8b6eewp"]
 
 [node name="PlayerView" type="HBoxContainer"]
 mouse_filter = 2
 mouse_default_cursor_shape = 2
 alignment = 1
-script = ExtResource("1_rkbax")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 custom_minimum_size = Vector2(300, 150)

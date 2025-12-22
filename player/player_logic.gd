@@ -1,21 +1,16 @@
 extends Node
 class_name PlayerLogic
 
-func play_card(state: GameState, index: int) -> CardResource:
-    if index < 0 or index >= state.hand.size():
+func play_card(state: GameState, player_index: int, card_index: int) -> CardResource:
+    var player := state.players[player_index]
+
+    if card_index < 0 or card_index >= player.hand.size():
         return null
 
-    # 1. Remove da mão
-    var card = state.hand[index]
-    state.hand.remove_at(index)
+    var card = player.hand[card_index]
+    player.hand.remove_at(card_index)
+    player.deck.append(card)
+    player.draw_card()
 
-    # 2. Volta para o deck (final)
-    state.deck.append(card)
-
-    # 3. Compra nova carta
-    state.draw_card()
-
-    # 4. Notifica UI
-    state.hand_changed.emit(state.hand)
-
+    state.hand_changed.emit(player_index, player.hand)
     return card

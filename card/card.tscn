@@ -21,7 +21,6 @@ layout_mode = 0
 offset_right = 73.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 14
-text = "teste"
 horizontal_alignment = 1
 
 [node name="DescLabel" type="Label" parent="Panel"]
@@ -31,7 +30,6 @@ offset_top = 21.0
 offset_right = 100.0
 offset_bottom = 150.0
 theme_override_font_sizes/font_size = 10
-text = "teste"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -42,6 +40,5 @@ offset_left = 73.0
 offset_right = 99.0
 offset_bottom = 23.0
 theme_override_font_sizes/font_size = 12
-text = "99"
 horizontal_alignment = 1
 vertical_alignment = 1
