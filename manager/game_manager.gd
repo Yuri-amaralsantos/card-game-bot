@@ -25,10 +25,15 @@ func _ready():
 
 
 func _start_turn():
+    var player := game_state.get_current_player()
+
+    rules.start_turn(player)
+
     if game_state.current_player_index == 0:
         print("Turno do player")
     else:
         await _bot_play()
+
 
 
 func _on_player_card_clicked(index: int):

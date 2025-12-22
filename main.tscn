@@ -36,7 +36,7 @@ card_database = NodePath("../CardDatabase")
 
 [node name="CardDatabase" type="Node" parent="Logic"]
 script = ExtResource("6_4c57u")
-all_cards = Array[ExtResource("3_lquwl")]([ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("4_7mycd"), ExtResource("5_272bh")])
+all_cards = Array[ExtResource("3_lquwl")]([ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("4_7mycd"), ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("5_272bh")])
 
 [node name="GameRules" type="Node" parent="Logic"]
 script = ExtResource("10_w48qg")
