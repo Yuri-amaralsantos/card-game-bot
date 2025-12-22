@@ -2,59 +2,89 @@ extends Node
 class_name GameManager
 
 @export var game_state: GameState
-
-@export var player_logic: PlayerLogic
-@export var bot_logic: BotLogic
+@export var rules: GameRules
 
 @export var player_view: PlayerView
 @export var bot_view: BotView
 
-const PLAYER := 0
-const BOT := 1
-
-var is_player_turn := true
 
 func _ready():
-    assert(game_state)
-    assert(player_view)
-    assert(bot_view)
+    game_state.init_game()
 
+    # binds de render
     game_state.hand_changed.connect(_on_hand_changed)
     game_state.stats_changed.connect(_on_stats_changed)
 
+    # input do player
     player_view.card_clicked.connect(_on_player_card_clicked)
 
-    player_view.render_hand(game_state.players[PLAYER].hand)
-    
+    # render inicial
+    _render_all()
 
-    player_view.render_stats(game_state.players[PLAYER])
-    bot_view.render_stats(game_state.players[BOT])
+    _start_turn()
+
+
+func _start_turn():
+    if game_state.current_player_index == 0:
+        print("Turno do player")
+    else:
+        await _bot_play()
+
+
+func _on_player_card_clicked(index: int):
+    if game_state.current_player_index != 0:
+        return
+
+    var player := game_state.get_current_player()
+
+    if not rules.play_card(player, index):
+        return
+
+
+
+
+func _bot_play():
+    await get_tree().create_timer(0.5).timeout
+
+    var bot := game_state.get_current_player()
+    if bot.hand.is_empty():
+        _end_turn()
+        return
+
+    var index := randi() % bot.hand.size()
+    rules.play_card(bot, index)
+
+
+    _end_turn()
+
+
+func _end_turn():
+    game_state.next_turn()
+    _start_turn()
 
 
 func _on_hand_changed(player_index: int, hand: Array[CardResource]):
-    if player_index == PLAYER:
+    if player_index == 0:
         player_view.render_hand(hand)
-    elif player_index == BOT:
-        return
-        
-func _on_stats_changed(player_index: int, player: PlayerState):
-    if player_index == PLAYER:
+    else:
+        bot_view.render_hand(hand)
+
+
+func _on_stats_changed(player_index: int):
+    var player := game_state.players[player_index]
+    if player_index == 0:
         player_view.render_stats(player)
     else:
         bot_view.render_stats(player)
 
 
-func _on_player_card_clicked(card_index: int):
-    if not is_player_turn:
-        return
+func _render_all():
+    player_view.render_hand(game_state.players[0].hand)
+    bot_view.render_hand(game_state.players[1].hand)
 
-    player_logic.play_card(game_state, PLAYER, card_index)
-    end_player_turn()
+    player_view.render_stats(game_state.players[0])
+    bot_view.render_stats(game_state.players[1])
 
-func end_player_turn():
-    is_player_turn = false
-    start_bot_turn()
 
-func start_bot_turn():
-    await bot_logic.play_turn(game_state, BOT, player_logic)
-    is_player_turn = true
+func _on_pass_button_pressed() -> void:
+    _end_turn()
