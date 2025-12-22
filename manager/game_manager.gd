@@ -20,16 +20,29 @@ func _ready():
     assert(bot_view)
 
     game_state.hand_changed.connect(_on_hand_changed)
+    game_state.stats_changed.connect(_on_stats_changed)
+
     player_view.card_clicked.connect(_on_player_card_clicked)
 
     player_view.render_hand(game_state.players[PLAYER].hand)
-    bot_view.render_hand(game_state.players[BOT].hand)
+    
+
+    player_view.render_stats(game_state.players[PLAYER])
+    bot_view.render_stats(game_state.players[BOT])
+
 
 func _on_hand_changed(player_index: int, hand: Array[CardResource]):
     if player_index == PLAYER:
         player_view.render_hand(hand)
     elif player_index == BOT:
-        bot_view.render_hand(hand)
+        return
+        
+func _on_stats_changed(player_index: int, player: PlayerState):
+    if player_index == PLAYER:
+        player_view.render_stats(player)
+    else:
+        bot_view.render_stats(player)
+
 
 func _on_player_card_clicked(card_index: int):
     if not is_player_turn:

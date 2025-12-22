@@ -5,20 +5,41 @@ mouse_filter = 2
 mouse_default_cursor_shape = 2
 alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="Profile" type="HBoxContainer" parent="."]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ColorRect" type="ColorRect" parent="HBoxContainer"]
+[node name="ColorRect" type="ColorRect" parent="Profile"]
 custom_minimum_size = Vector2(150, 150)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="profile" type="Panel" parent="HBoxContainer"]
+[node name="Stats" type="Panel" parent="Profile"]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_filter = 2
+
+[node name="list" type="VBoxContainer" parent="Profile/Stats"]
+layout_mode = 0
+offset_left = -4.0
+offset_right = -4.0
+offset_bottom = 150.0
+
+[node name="Hp" type="Label" parent="Profile/Stats/list"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tests"
+
+[node name="Mana" type="Label" parent="Profile/Stats/list"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tests"
+
+[node name="Armor" type="Label" parent="Profile/Stats/list"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tests"
 
 [node name="CardsContainer" type="HBoxContainer" parent="."]
 custom_minimum_size = Vector2(500, 150)

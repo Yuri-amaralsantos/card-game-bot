@@ -2,6 +2,7 @@ extends Node
 class_name GameState
 
 signal hand_changed(player_index: int, hand: Array[CardResource])
+signal stats_changed(player_index: int, player: PlayerState)
 
 const HAND_SIZE := 4
 const PLAYER := 0
@@ -16,12 +17,18 @@ func _ready():
 
     players.clear()
 
-    var player_state := PlayerState.new()
-    player_state.setup(card_database.get_starting_deck())
-    players.append(player_state)
-    hand_changed.emit(PLAYER, player_state.hand)
+    _create_player(PLAYER)
+    _create_player(BOT)
 
-    var bot_state := PlayerState.new()
-    bot_state.setup(card_database.get_starting_deck())
-    players.append(bot_state)
-    hand_changed.emit(BOT, bot_state.hand)
+func _create_player(player_index: int):
+    var player := PlayerState.new()
+    player.setup(card_database.get_starting_deck())
+
+    player.stats_changed.connect(
+        func(): stats_changed.emit(player_index, player)
+    )
+
+    players.append(player)
+
+    hand_changed.emit(player_index, player.hand)
+    stats_changed.emit(player_index, player)

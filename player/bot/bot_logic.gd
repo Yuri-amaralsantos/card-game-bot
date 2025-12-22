@@ -6,7 +6,8 @@ class_name BotLogic
 func play_turn(state: GameState, player_index: int, logic: PlayerLogic):
     var player := state.players[player_index]
 
-    if player.hand.is_empty():
+    if player.mana < 0:
+        print("sem mana")
         return
 
     await get_tree().create_timer(think_time).timeout
