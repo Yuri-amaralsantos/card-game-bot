@@ -1,4 +1,4 @@
-extends Node
+extends RefCounted
 class_name GameRules
 
 const HAND_SIZE := 4

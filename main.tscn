@@ -1,8 +1,8 @@
-[gd_scene load_steps=12 format=3 uid="uid://6v637f03ojs2"]
+[gd_scene load_steps=11 format=3 uid="uid://6v637f03ojs2"]
 
 [ext_resource type="Script" uid="uid://cmpgopw2mk28w" path="res://manager/game_manager.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bgyh0vjy78bmg" path="res://card/card.tscn" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://bl0ynt0jrlc72" path="res://manager/game_state.gd" id="2_272bh"]
+[ext_resource type="Script" uid="uid://bl0ynt0jrlc72" path="res://manager/states/game_state.gd" id="2_272bh"]
 [ext_resource type="Script" uid="uid://ct4xccw0d32hq" path="res://card/cardResource.gd" id="3_lquwl"]
 [ext_resource type="Resource" uid="uid://chn6sb2fl404n" path="res://cardDatabase/attack.tres" id="4_7mycd"]
 [ext_resource type="Resource" uid="uid://lii3sha4yauo" path="res://cardDatabase/defense.tres" id="5_272bh"]
@@ -10,9 +10,8 @@
 [ext_resource type="PackedScene" uid="uid://cxe81t8b6eewp" path="res://player/player.tscn" id="7_kek77"]
 [ext_resource type="Script" uid="uid://bra1ald8eihil" path="res://player/bot/bot_view.gd" id="9_4c57u"]
 [ext_resource type="Script" uid="uid://dtpn0jgae36ov" path="res://player/human/player_view.gd" id="10_efxa6"]
-[ext_resource type="Script" uid="uid://dwi3jc6flyodi" path="res://manager/game_rules.gd" id="10_w48qg"]
 
-[node name="main" type="Control" node_paths=PackedStringArray("game_state", "rules", "player_view", "bot_view")]
+[node name="main" type="Control" node_paths=PackedStringArray("game_state", "player_view", "bot_view")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -23,23 +22,18 @@ mouse_filter = 2
 mouse_default_cursor_shape = 2
 script = ExtResource("1_h2yge")
 game_state = NodePath("Logic/GameState")
-rules = NodePath("Logic/GameRules")
 player_view = NodePath("margin/board/PlayerView")
 bot_view = NodePath("margin/board/BotView")
 
 [node name="Logic" type="Node" parent="."]
 
-[node name="GameState" type="Node" parent="Logic" node_paths=PackedStringArray("rules", "card_database")]
+[node name="GameState" type="Node" parent="Logic" node_paths=PackedStringArray("card_database")]
 script = ExtResource("2_272bh")
-rules = NodePath("../GameRules")
 card_database = NodePath("../CardDatabase")
 
 [node name="CardDatabase" type="Node" parent="Logic"]
 script = ExtResource("6_4c57u")
 all_cards = Array[ExtResource("3_lquwl")]([ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("4_7mycd"), ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("5_272bh")])
-
-[node name="GameRules" type="Node" parent="Logic"]
-script = ExtResource("10_w48qg")
 
 [node name="margin" type="MarginContainer" parent="."]
 layout_mode = 1

@@ -1,0 +1,97 @@
+[gd_scene load_steps=12 format=3 uid="uid://6v637f03ojs2"]
+
+[ext_resource type="Script" uid="uid://cmpgopw2mk28w" path="res://manager/game_manager.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bgyh0vjy78bmg" path="res://card/card.tscn" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://bl0ynt0jrlc72" path="res://manager/states/game_state.gd" id="2_272bh"]
+[ext_resource type="Script" uid="uid://ct4xccw0d32hq" path="res://card/cardResource.gd" id="3_lquwl"]
+[ext_resource type="Resource" uid="uid://chn6sb2fl404n" path="res://cardDatabase/attack.tres" id="4_7mycd"]
+[ext_resource type="Resource" uid="uid://lii3sha4yauo" path="res://cardDatabase/defense.tres" id="5_272bh"]
+[ext_resource type="Script" uid="uid://4310k7tujedf" path="res://cardDatabase/database.gd" id="6_4c57u"]
+[ext_resource type="PackedScene" uid="uid://cxe81t8b6eewp" path="res://player/player.tscn" id="7_kek77"]
+[ext_resource type="Script" uid="uid://bra1ald8eihil" path="res://player/bot/bot_view.gd" id="9_4c57u"]
+[ext_resource type="Script" uid="uid://dtpn0jgae36ov" path="res://player/human/player_view.gd" id="10_efxa6"]
+[ext_resource type="Script" uid="uid://dwi3jc6flyodi" path="res://manager/game_rules.gd" id="10_w48qg"]
+
+[node name="main" type="Control" node_paths=PackedStringArray("game_state", "player_view", "bot_view")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_default_cursor_shape = 2
+script = ExtResource("1_h2yge")
+game_state = NodePath("Logic/GameState")
+player_view = NodePath("margin/board/PlayerView")
+bot_view = NodePath("margin/board/BotView")
+
+[node name="Logic" type="Node" parent="."]
+
+[node name="GameState" type="Node" parent="Logic" node_paths=PackedStringArray("card_database")]
+script = ExtResource("2_272bh")
+card_database = NodePath("../CardDatabase")
+
+[node name="CardDatabase" type="Node" parent="Logic"]
+script = ExtResource("6_4c57u")
+all_cards = Array[ExtResource("3_lquwl")]([ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("4_7mycd"), ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("5_272bh")])
+
+[node name="GameRules" type="Node" parent="Logic"]
+script = ExtResource("10_w48qg")
+
+[node name="margin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_default_cursor_shape = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 50
+
+[node name="board" type="VBoxContainer" parent="margin"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="BotView" parent="margin/board" instance=ExtResource("7_kek77")]
+layout_mode = 2
+script = ExtResource("9_4c57u")
+card_back_scene = ExtResource("2_0xm2m")
+
+[node name="Control" type="Control" parent="margin/board"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="PassButton" type="Button" parent="margin/board/Control"]
+layout_mode = 0
+offset_left = 999.0
+offset_top = 116.0
+offset_right = 1099.0
+offset_bottom = 162.0
+text = "Pass turn
+"
+
+[node name="Message" type="Label" parent="margin/board/Control"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Mensagem"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayerView" parent="margin/board" instance=ExtResource("7_kek77")]
+layout_mode = 2
+script = ExtResource("10_efxa6")
+card_scene = ExtResource("2_0xm2m")
+
+[connection signal="pressed" from="margin/board/Control/PassButton" to="." method="_on_pass_button_pressed"]

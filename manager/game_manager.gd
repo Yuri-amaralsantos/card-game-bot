@@ -1,71 +1,42 @@
 extends Node
 class_name GameManager
 
-@export var game_state: GameState
-@export var rules: GameRules
 
+@export var game_state: GameState
 @export var player_view: PlayerView
 @export var bot_view: BotView
 
+var rules: GameRules
+var turn_controller: TurnManager
+var player_controller: PlayerController
+var bot_controller: BotController
 
 func _ready():
     game_state.init_game()
+    
+    rules = GameRules.new()
 
-    # binds de render
     game_state.hand_changed.connect(_on_hand_changed)
     game_state.stats_changed.connect(_on_stats_changed)
-
-    # input do player
     player_view.card_clicked.connect(_on_player_card_clicked)
 
-    # render inicial
+    player_controller = PlayerController.new(game_state, rules)
+    bot_controller = BotController.new(game_state, rules)
+
+    turn_controller = TurnManager.new(
+        game_state,
+        rules,
+        player_controller,
+        bot_controller
+    )
+
     _render_all()
-
-    _start_turn()
-
-
-func _start_turn():
-    var player := game_state.get_current_player()
-
-    rules.start_turn(player)
-
-    if game_state.current_player_index == 0:
-        print("Turno do player")
-    else:
-        await _bot_play()
-
+    turn_controller.start_turn()
 
 
 func _on_player_card_clicked(index: int):
-    if game_state.current_player_index != 0:
-        return
-
-    var player := game_state.get_current_player()
-
-    if not rules.play_card(player, index):
-        return
-
-
-
-
-func _bot_play():
-    await get_tree().create_timer(0.5).timeout
-
-    var bot := game_state.get_current_player()
-    if bot.hand.is_empty():
-        _end_turn()
-        return
-
-    var index := randi() % bot.hand.size()
-    rules.play_card(bot, index)
-
-
-    _end_turn()
-
-
-func _end_turn():
-    game_state.next_turn()
-    _start_turn()
+    if player_controller.play_card(index) && game_state.current_player_index == 0:
+        print("player jogou:", index)
 
 
 func _on_hand_changed(player_index: int, hand: Array[CardResource]):
@@ -92,4 +63,5 @@ func _render_all():
 
 
 func _on_pass_button_pressed() -> void:
-    _end_turn()
+    if game_state.current_player_index == 0:
+        turn_controller.end_turn()

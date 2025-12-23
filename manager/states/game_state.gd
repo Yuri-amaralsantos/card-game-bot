@@ -1,7 +1,7 @@
 extends Node
 class_name GameState
 
-@export var rules: GameRules
+var rules: GameRules
 @export var card_database: CardDatabase
 
 signal hand_changed(player_index: int, hand: Array[CardResource])
@@ -12,6 +12,8 @@ var current_player_index := 0
 
 
 func init_game():
+    rules = GameRules.new()
+    
     players.clear()
     _create_player()
     _create_player()
