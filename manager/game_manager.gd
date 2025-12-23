@@ -7,6 +7,7 @@ class_name GameManager
 @export var bot_view: BotView
 
 var rules: GameRules
+var battle: BattleManager
 var turn_controller: TurnManager
 var player_controller: PlayerController
 var bot_controller: BotController
@@ -20,8 +21,11 @@ func _ready():
     game_state.stats_changed.connect(_on_stats_changed)
     player_view.card_clicked.connect(_on_player_card_clicked)
 
-    player_controller = PlayerController.new(game_state, rules)
-    bot_controller = BotController.new(game_state, rules)
+    battle = BattleManager.new()
+
+    player_controller = PlayerController.new(game_state, rules, battle)
+    bot_controller = BotController.new(game_state, rules, battle)
+
 
     turn_controller = TurnManager.new(
         game_state,

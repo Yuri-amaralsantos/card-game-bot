@@ -7,6 +7,5 @@ script = ExtResource("1_pm7my")
 name = "defense"
 description = "Gain 2 armor"
 cost = 1
-card_type = "block"
-block_value = 3
+block = 2
 metadata/_custom_type_script = "uid://ct4xccw0d32hq"

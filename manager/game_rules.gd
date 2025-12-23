@@ -21,14 +21,14 @@ func can_play_card(player: PlayerState, card: CardResource) -> bool:
     return player.mana >= card.cost
 
 
-func play_card(player: PlayerState, card_index: int) -> bool:
+func play_card(player: PlayerState, card_index: int) -> CardResource:
     if card_index < 0 or card_index >= player.hand.size():
-        return false
+        return null
 
     var card := player.hand[card_index]
 
     if not can_play_card(player, card):
-        return false
+        return null
 
     player.mana -= card.cost
     player.hand.remove_at(card_index)
@@ -36,7 +36,7 @@ func play_card(player: PlayerState, card_index: int) -> bool:
     player.hand_changed.emit()
     player.stats_changed.emit()
 
-    return true
+    return card
 
 
 func start_turn(player: PlayerState):
