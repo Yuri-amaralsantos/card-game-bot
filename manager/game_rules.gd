@@ -40,6 +40,7 @@ func play_card(player: PlayerState, card_index: int) -> CardResource:
 
 
 func start_turn(player: PlayerState):
+    player.armor = 0
     player.mana = player.max_mana
     player.stats_changed.emit()
     draw_until_full(player)

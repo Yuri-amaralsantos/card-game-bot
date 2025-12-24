@@ -40,7 +40,7 @@ func _ready():
 
 func _on_player_card_clicked(index: int):
     if player_controller.play_card(index) && game_state.current_player_index == 0:
-        print("player jogou:", index)
+        return
 
 
 func _on_hand_changed(player_index: int, hand: Array[CardResource]):

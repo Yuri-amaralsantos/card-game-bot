@@ -11,5 +11,5 @@ var max_hp := 100
 var hp := 100
 var armor := 0
 
-var max_mana := 10
+var max_mana := 3
 var mana := 0

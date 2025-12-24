@@ -23,4 +23,5 @@ func play_card(index: int) -> bool:
         return false
 
     battle.resolve_card(player, enemy, card)
+    print("player played:", card.name)
     return true
