@@ -14,21 +14,87 @@ func _init(
     rules = _rules
     battle = _battle
 
+func wait_between_plays():
+    await Engine.get_main_loop().create_timer(1).timeout
+
 
 func play_turn():
-    await Engine.get_main_loop().create_timer(0.5).timeout
-
     var bot := game_state.players[1]
     var enemy := game_state.players[0]
-    if bot.hand.is_empty():
-        return
 
-    var index := randi() % bot.hand.size()
-    var card := rules.play_card(bot, index)
+    while true:
+        await wait_between_plays()
 
-    if card == null:
-        return
+        var result := choose_best_card(bot, enemy)
+        var index : int = result.index
+        var score : int = result.score
 
-    battle.resolve_card(bot, enemy, card)
+        if index == -1:
+            print("Bot passes (best score:", score, ")")
+            break
 
-    print("bot played:", card.name)
+        var card := rules.play_card(bot, index)
+        if card == null:
+            break
+
+        battle.resolve_card(bot, enemy, card)
+
+        print(
+            "bot played:",
+            card.name,
+            "| score:",
+            score,
+            "| mana left:",
+            bot.mana
+        )
+
+
+
+
+func choose_best_card(bot: PlayerState, enemy: PlayerState) -> Dictionary:
+    var best_index := -1
+    var best_score := -INF
+
+    for i in bot.hand.size():
+        var card := bot.hand[i]
+
+        if not rules.can_play_card(bot, card):
+            continue
+
+        var score := evaluate_card(bot, enemy, card)
+
+        print("AI score:", card.name, "=", score)
+
+        if score > best_score:
+            best_score = score
+            best_index = i
+
+    if best_score <= 0:
+        return { "index": -1, "score": best_score }
+
+    return {
+        "index": best_index,
+        "score": best_score
+    }
+
+
+func evaluate_card(
+    bot: PlayerState,
+    enemy: PlayerState,
+    card: CardResource
+) -> float:
+    var score := 0.0
+
+    score += card.attack * 2.0
+
+    score += card.block * 1.5
+
+    if card.attack >= enemy.hp:
+        score += 100.0
+
+    if bot.hp < 30:
+        score += card.block * 3.0
+
+    score -= card.cost * 0.5
+
+    return score
