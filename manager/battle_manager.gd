@@ -17,15 +17,19 @@ func resolve_card(
 
 
 func _deal_damage(target: PlayerState, amount: int):
-    var remaining: int = amount
+    var remaining := amount
 
     if target.armor > 0:
-        var absorbed: int = min(target.armor, remaining)
+        var absorbed :int = min(target.armor, remaining)
         target.armor -= absorbed
         remaining -= absorbed
 
     if remaining > 0:
         target.hp -= remaining
+
+        if target.hp <= 0:
+            target.hp = 0
+            target.defeated.emit(target.type)
 
 
 func _add_armor(target: PlayerState, amount: int):

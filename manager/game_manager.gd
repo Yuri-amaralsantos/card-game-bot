@@ -15,6 +15,9 @@ var bot_controller: BotController
 func _ready():
     game_state.init_game()
     
+    for player in game_state.players:
+        player.defeated.connect(_on_player_defeated)
+    
     rules = GameRules.new()
 
     game_state.hand_changed.connect(_on_hand_changed)
@@ -64,6 +67,13 @@ func _render_all():
 
     player_view.render_stats(game_state.players[0])
     bot_view.render_stats(game_state.players[1])
+    
+func _on_player_defeated(player_type: PlayerState.PlayerType):
+    if player_type == PlayerState.PlayerType.HUMAN:
+        print("Player perdeu")
+    else:
+        print("Player venceu")
+
 
 
 func _on_pass_button_pressed() -> void:

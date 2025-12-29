@@ -1,14 +1,19 @@
 extends Resource
 class_name PlayerState
 
+enum PlayerType { HUMAN, BOT }
+
 signal stats_changed()
 signal hand_changed()
+signal defeated(player_type: PlayerType)
+
+var type: PlayerType
 
 var deck: Array[CardResource] = []
 var hand: Array[CardResource] = []
 
-var max_hp := 100
-var hp := 100
+var max_hp := 5
+var hp := 5
 var armor := 0
 
 var max_mana := 3
