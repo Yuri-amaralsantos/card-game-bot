@@ -10,18 +10,16 @@ func _init(state: GameState, rules: GameRules, battle: BattleManager):
     self.rules = rules
     self.battle = battle
 
-func play_card(index: int) -> bool:
+func play_card(index: int) -> CardResource:
     if game_state.current_player_index != 0:
-        return false
+        return null
 
     var player := game_state.players[0]
     var enemy := game_state.players[1]
 
-    var card := player.hand[index]
-
-    if not rules.play_card(player, index):
-        return false
+    var card := rules.play_card(player, index)
+    if card == null:
+        return null
 
     battle.resolve_card(player, enemy, card)
-    #print("player played:", card.name)
-    return true
+    return card

@@ -15,13 +15,16 @@ func init_game():
     rules = GameRules.new()
     
     players.clear()
-    _create_player()
-    _create_player()
+    _create_player(PlayerState.PlayerType.HUMAN)
+    _create_player(PlayerState.PlayerType.BOT)
+
     current_player_index = 0
 
 
-func _create_player():
+func _create_player(type: PlayerState.PlayerType):
     var player := PlayerState.new()
+    player.type = type
+
     player.deck = card_database.get_starting_deck().duplicate()
     player.mana = player.max_mana
 
@@ -37,6 +40,7 @@ func _create_player():
     )
 
     players.append(player)
+
 
 
 func get_current_player() -> PlayerState:

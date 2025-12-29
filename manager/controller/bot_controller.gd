@@ -4,18 +4,22 @@ class_name BotController
 var game_state: GameState
 var rules: GameRules
 var battle: BattleManager
+var game_manager: GameManager
+
 
 func _init(
     _game_state: GameState,
     _rules: GameRules,
-    _battle: BattleManager
+    _battle: BattleManager,
+    _game_manager: GameManager
 ):
     game_state = _game_state
     rules = _rules
     battle = _battle
+    game_manager = _game_manager
 
 func wait_between_plays():
-    await Engine.get_main_loop().create_timer(1).timeout
+    await Engine.get_main_loop().create_timer(2).timeout
 
 
 func play_turn():
@@ -34,7 +38,9 @@ func play_turn():
             break
 
         var card := rules.play_card(bot, index)
-        if card == null:
+        if card:
+            game_manager.show_played_card(card)
+        else:
             break
 
         battle.resolve_card(bot, enemy, card)

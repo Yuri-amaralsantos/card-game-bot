@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://bgyh0vjy78bmg"]
+[gd_scene load_steps=3 format=3 uid="uid://bgyh0vjy78bmg"]
 
 [ext_resource type="Script" uid="uid://c80cee18m0y2o" path="res://card/card_view.gd" id="1_kikvd"]
+[ext_resource type="Texture2D" uid="uid://bty2oym7q6bi0" path="res://assets/shield.png" id="2_trrkg"]
 
 [node name="Card" type="Button"]
 custom_minimum_size = Vector2(100, 150)
@@ -18,27 +19,87 @@ color = Color(0.5904411, 0.59044117, 0.5904411, 1)
 
 [node name="TitleLabel" type="Label" parent="Panel"]
 layout_mode = 0
-offset_right = 73.0
-offset_bottom = 23.0
-theme_override_font_sizes/font_size = 14
+offset_right = 79.0
+offset_bottom = 20.0
+theme_override_font_sizes/font_size = 12
+text = "teste"
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DescLabel" type="Label" parent="Panel"]
 layout_mode = 0
 offset_left = 1.0
-offset_top = 21.0
+offset_top = 82.0
 offset_right = 100.0
 offset_bottom = 150.0
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 9
+text = "testando o teste do teste testando teste do teste teste"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="CostLabel" type="Label" parent="Panel"]
+[node name="imageBox" type="ColorRect" parent="Panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.5
+offset_top = -52.0
+offset_right = 45.5
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.45840502, 0.45840508, 0.45840502, 1)
+
+[node name="image" type="TextureRect" parent="Panel/imageBox"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -40.0
+offset_top = -25.5
+offset_right = 40.0
+offset_bottom = 25.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_trrkg")
+
+[node name="costBox" type="ColorRect" parent="Panel"]
 layout_mode = 0
-offset_left = 73.0
-offset_right = 99.0
-offset_bottom = 23.0
+offset_left = 79.0
+offset_right = 100.0
+offset_bottom = 20.0
+color = Color(0.57382405, 0.74553597, 0.9696867, 1)
+
+[node name="CostLabel" type="Label" parent="Panel/costBox"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.0
+offset_top = -8.5
+offset_right = 7.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 12
+text = "99"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="BackPanel" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.4326237, 0.43262374, 0.4326237, 1)

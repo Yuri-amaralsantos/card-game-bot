@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://bra1ald8eihil" path="res://player/bot/bot_view.gd" id="9_4c57u"]
 [ext_resource type="Script" uid="uid://dtpn0jgae36ov" path="res://player/human/player_view.gd" id="10_efxa6"]
 
-[node name="main" type="Control" node_paths=PackedStringArray("game_state", "player_view", "bot_view")]
+[node name="main" type="Control" node_paths=PackedStringArray("game_state", "player_view", "bot_view", "played_card_layer")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -24,6 +24,8 @@ script = ExtResource("1_h2yge")
 game_state = NodePath("Logic/GameState")
 player_view = NodePath("margin/board/PlayerView")
 bot_view = NodePath("margin/board/BotView")
+played_card_layer = NodePath("cardPlayed")
+played_card_scene = ExtResource("2_0xm2m")
 
 [node name="Logic" type="Node" parent="."]
 
@@ -57,7 +59,7 @@ alignment = 1
 [node name="BotView" parent="margin/board" instance=ExtResource("7_kek77")]
 layout_mode = 2
 script = ExtResource("9_4c57u")
-card_back_scene = ExtResource("2_0xm2m")
+card_scene = ExtResource("2_0xm2m")
 
 [node name="Control" type="Control" parent="margin/board"]
 layout_mode = 2
@@ -89,5 +91,19 @@ vertical_alignment = 1
 layout_mode = 2
 script = ExtResource("10_efxa6")
 card_scene = ExtResource("2_0xm2m")
+
+[node name="cardPlayed" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -75.0
+offset_right = 50.0
+offset_bottom = 75.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [connection signal="pressed" from="margin/board/Control/PassButton" to="." method="_on_pass_button_pressed"]
