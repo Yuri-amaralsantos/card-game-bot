@@ -25,9 +25,13 @@ func _create_player(type: PlayerState.PlayerType):
     var player := PlayerState.new()
     player.type = type
 
-    player.deck = card_database.get_starting_deck().duplicate()
-    player.mana = player.max_mana
+    if type == PlayerState.PlayerType.HUMAN:
+        player.deck = card_database.get_deck_from_dict(card_database.player_deck_def)
+    else:
+        player.deck = card_database.get_deck_from_dict(card_database.bot_deck_def)
 
+        
+    player.mana = player.max_mana
     rules.draw_until_full(player)
 
     var index := players.size()

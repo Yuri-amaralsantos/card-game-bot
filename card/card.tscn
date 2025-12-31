@@ -17,43 +17,52 @@ offset_bottom = 150.0
 mouse_filter = 2
 color = Color(0.5904411, 0.59044117, 0.5904411, 1)
 
-[node name="TitleLabel" type="Label" parent="Panel"]
+[node name="descBox" type="ColorRect" parent="Panel"]
 layout_mode = 0
-offset_right = 79.0
-offset_bottom = 20.0
-theme_override_font_sizes/font_size = 12
-text = "teste"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="DescLabel" type="Label" parent="Panel"]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 82.0
+offset_top = 85.0
 offset_right = 100.0
 offset_bottom = 150.0
-theme_override_font_sizes/font_size = 9
-text = "testando o teste do teste testando teste do teste teste"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 2
+mouse_filter = 2
+color = Color(0.745648, 0.7252261, 0.69121253, 1)
 
-[node name="imageBox" type="ColorRect" parent="Panel"]
+[node name="DescLabel" type="Label" parent="Panel/descBox"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -44.5
-offset_top = -52.0
-offset_right = 45.5
-offset_bottom = 8.0
+offset_left = -49.5
+offset_top = -32.5
+offset_right = 49.5
+offset_bottom = 32.5
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.45840502, 0.45840508, 0.45840502, 1)
+theme_override_colors/font_color = Color(0.3167847, 0.31678474, 0.3167847, 1)
+theme_override_font_sizes/font_size = 9
+text = "testando o teste do teste testando teste do teste teste"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
 
-[node name="image" type="TextureRect" parent="Panel/imageBox"]
+[node name="titleBox" type="ColorRect" parent="Panel"]
+layout_mode = 0
+offset_right = 80.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(0.745648, 0.7252261, 0.69121253, 1)
+
+[node name="TitleLabel" type="Label" parent="Panel/titleBox"]
+layout_mode = 0
+offset_right = 79.0
+offset_bottom = 20.0
+theme_override_colors/font_color = Color(0.31764707, 0.31764707, 0.31764707, 1)
+theme_override_font_sizes/font_size = 11
+text = "teste"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="image" type="TextureRect" parent="Panel"]
 texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
@@ -61,12 +70,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -40.0
-offset_top = -25.5
-offset_right = 40.0
-offset_bottom = 25.5
+offset_left = -39.5
+offset_top = -47.5
+offset_right = 40.5
+offset_bottom = 3.5
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 texture = ExtResource("2_trrkg")
 
 [node name="costBox" type="ColorRect" parent="Panel"]
@@ -74,6 +84,7 @@ layout_mode = 0
 offset_left = 79.0
 offset_right = 100.0
 offset_bottom = 20.0
+mouse_filter = 2
 color = Color(0.57382405, 0.74553597, 0.9696867, 1)
 
 [node name="CostLabel" type="Label" parent="Panel/costBox"]
@@ -102,4 +113,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.4326237, 0.43262374, 0.4326237, 1)

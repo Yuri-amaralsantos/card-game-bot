@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://cmpgopw2mk28w" path="res://manager/game_manager.gd" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bgyh0vjy78bmg" path="res://card/card.tscn" id="2_0xm2m"]
 [ext_resource type="Script" uid="uid://bl0ynt0jrlc72" path="res://manager/states/game_state.gd" id="2_272bh"]
-[ext_resource type="Script" uid="uid://ct4xccw0d32hq" path="res://card/cardResource.gd" id="3_lquwl"]
-[ext_resource type="Resource" uid="uid://chn6sb2fl404n" path="res://cardDatabase/attack.tres" id="4_7mycd"]
-[ext_resource type="Resource" uid="uid://lii3sha4yauo" path="res://cardDatabase/defense.tres" id="5_272bh"]
-[ext_resource type="Script" uid="uid://4310k7tujedf" path="res://cardDatabase/database.gd" id="6_4c57u"]
+[ext_resource type="Script" uid="uid://c0q70ek8ssym0" path="res://cardDatabase/cardDatabase.gd" id="4_272bh"]
+[ext_resource type="Script" uid="uid://ct4xccw0d32hq" path="res://card/cardResource.gd" id="5_4c57u"]
+[ext_resource type="Resource" uid="uid://k07ug7n5u1jp" path="res://cardDatabase/cards/attack.tres" id="6_efxa6"]
+[ext_resource type="Resource" uid="uid://c6bac2r51nvwy" path="res://cardDatabase/cards/defense.tres" id="7_dg77c"]
 [ext_resource type="PackedScene" uid="uid://cxe81t8b6eewp" path="res://player/player.tscn" id="7_kek77"]
 [ext_resource type="Script" uid="uid://bra1ald8eihil" path="res://player/bot/bot_view.gd" id="9_4c57u"]
 [ext_resource type="Script" uid="uid://dtpn0jgae36ov" path="res://player/human/player_view.gd" id="10_efxa6"]
@@ -34,8 +34,8 @@ script = ExtResource("2_272bh")
 card_database = NodePath("../CardDatabase")
 
 [node name="CardDatabase" type="Node" parent="Logic"]
-script = ExtResource("6_4c57u")
-all_cards = Array[ExtResource("3_lquwl")]([ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("4_7mycd"), ExtResource("4_7mycd"), ExtResource("5_272bh"), ExtResource("5_272bh")])
+script = ExtResource("4_272bh")
+all_cards = Array[ExtResource("5_4c57u")]([ExtResource("6_efxa6"), ExtResource("7_dg77c")])
 
 [node name="margin" type="MarginContainer" parent="."]
 layout_mode = 1
