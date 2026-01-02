@@ -96,11 +96,14 @@ func _render_all():
     bot_view.render_stats(game_state.players[1])
     
 func _on_player_defeated(player_type: PlayerState.PlayerType):
-    print("GAME MANAGER RECEBEU:", player_type)
+    var scene = load("res://scenes/EndScreen.tscn").instantiate()
+
     if player_type == PlayerState.PlayerType.HUMAN:
-        SceneManager.change_scene("res://scenes/LoseScreen.tscn")
+        scene.title_text = "derrota"
     else:
-        SceneManager.change_scene("res://scenes/WinScreen.tscn")
+        scene.title_text = "vitória"
+
+    SceneManager.change_scene_with_instance(scene)
 
 
 
