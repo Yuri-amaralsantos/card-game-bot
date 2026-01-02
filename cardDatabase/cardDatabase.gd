@@ -16,7 +16,6 @@ var bot_deck_def = {
 var card_map: Dictionary = {}
 
 func _ready():
-    # Cria o map de cards por ID
     for card in all_cards:
         if card_map.has(card.id):
             push_error("Card ID duplicado: %d" % card.id)

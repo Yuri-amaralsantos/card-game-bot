@@ -16,6 +16,7 @@ var bot_controller: BotController
 
 
 func _ready():
+    SceneManager.current_scene = self
     game_state.init_game()
     
     for player in game_state.players:
@@ -95,10 +96,11 @@ func _render_all():
     bot_view.render_stats(game_state.players[1])
     
 func _on_player_defeated(player_type: PlayerState.PlayerType):
+    print("GAME MANAGER RECEBEU:", player_type)
     if player_type == PlayerState.PlayerType.HUMAN:
-        print("Player perdeu")
+        SceneManager.change_scene("res://scenes/LoseScreen.tscn")
     else:
-        print("Player venceu")
+        SceneManager.change_scene("res://scenes/WinScreen.tscn")
 
 
 

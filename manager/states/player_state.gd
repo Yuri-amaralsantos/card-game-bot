@@ -1,4 +1,4 @@
-extends Resource
+extends RefCounted
 class_name PlayerState
 
 enum PlayerType { HUMAN, BOT }

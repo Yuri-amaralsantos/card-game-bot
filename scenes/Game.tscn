@@ -1,15 +1,15 @@
 [gd_scene load_steps=11 format=3 uid="uid://6v637f03ojs2"]
 
-[ext_resource type="Script" uid="uid://cmpgopw2mk28w" path="res://manager/game_manager.gd" id="1_h2yge"]
-[ext_resource type="PackedScene" uid="uid://bgyh0vjy78bmg" path="res://card/card.tscn" id="2_0xm2m"]
-[ext_resource type="Script" uid="uid://bl0ynt0jrlc72" path="res://manager/states/game_state.gd" id="2_272bh"]
-[ext_resource type="Script" uid="uid://c0q70ek8ssym0" path="res://cardDatabase/cardDatabase.gd" id="4_272bh"]
-[ext_resource type="Script" uid="uid://ct4xccw0d32hq" path="res://card/cardResource.gd" id="5_4c57u"]
-[ext_resource type="Resource" uid="uid://k07ug7n5u1jp" path="res://cardDatabase/cards/attack.tres" id="6_efxa6"]
-[ext_resource type="Resource" uid="uid://c6bac2r51nvwy" path="res://cardDatabase/cards/defense.tres" id="7_dg77c"]
-[ext_resource type="PackedScene" uid="uid://cxe81t8b6eewp" path="res://player/player.tscn" id="7_kek77"]
-[ext_resource type="Script" uid="uid://bra1ald8eihil" path="res://player/bot/bot_view.gd" id="9_4c57u"]
-[ext_resource type="Script" uid="uid://dtpn0jgae36ov" path="res://player/human/player_view.gd" id="10_efxa6"]
+[ext_resource type="Script" uid="uid://cmpgopw2mk28w" path="res://manager/game_manager.gd" id="1_kiw3p"]
+[ext_resource type="PackedScene" uid="uid://bgyh0vjy78bmg" path="res://card/card.tscn" id="2_400sg"]
+[ext_resource type="Script" uid="uid://bl0ynt0jrlc72" path="res://manager/states/game_state.gd" id="3_g4kob"]
+[ext_resource type="Script" uid="uid://c0q70ek8ssym0" path="res://cardDatabase/cardDatabase.gd" id="4_qy1jj"]
+[ext_resource type="PackedScene" uid="uid://cxe81t8b6eewp" path="res://player/player.tscn" id="5_3xj3m"]
+[ext_resource type="Script" uid="uid://ct4xccw0d32hq" path="res://card/cardResource.gd" id="5_qy1jj"]
+[ext_resource type="Resource" uid="uid://k07ug7n5u1jp" path="res://cardDatabase/cards/attack.tres" id="6_3xj3m"]
+[ext_resource type="Script" uid="uid://bra1ald8eihil" path="res://player/bot/bot_view.gd" id="6_mcffj"]
+[ext_resource type="Script" uid="uid://dtpn0jgae36ov" path="res://player/human/player_view.gd" id="7_2rd6h"]
+[ext_resource type="Resource" uid="uid://c6bac2r51nvwy" path="res://cardDatabase/cards/defense.tres" id="7_mcffj"]
 
 [node name="main" type="Control" node_paths=PackedStringArray("game_state", "player_view", "bot_view", "played_card_layer")]
 layout_mode = 3
@@ -20,22 +20,22 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 mouse_default_cursor_shape = 2
-script = ExtResource("1_h2yge")
+script = ExtResource("1_kiw3p")
 game_state = NodePath("Logic/GameState")
 player_view = NodePath("margin/board/PlayerView")
 bot_view = NodePath("margin/board/BotView")
 played_card_layer = NodePath("cardPlayed")
-played_card_scene = ExtResource("2_0xm2m")
+played_card_scene = ExtResource("2_400sg")
 
 [node name="Logic" type="Node" parent="."]
 
 [node name="GameState" type="Node" parent="Logic" node_paths=PackedStringArray("card_database")]
-script = ExtResource("2_272bh")
+script = ExtResource("3_g4kob")
 card_database = NodePath("../CardDatabase")
 
 [node name="CardDatabase" type="Node" parent="Logic"]
-script = ExtResource("4_272bh")
-all_cards = Array[ExtResource("5_4c57u")]([ExtResource("6_efxa6"), ExtResource("7_dg77c")])
+script = ExtResource("4_qy1jj")
+all_cards = Array[ExtResource("5_qy1jj")]([ExtResource("6_3xj3m"), ExtResource("7_mcffj")])
 
 [node name="margin" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -56,10 +56,10 @@ layout_mode = 2
 mouse_filter = 2
 alignment = 1
 
-[node name="BotView" parent="margin/board" instance=ExtResource("7_kek77")]
+[node name="BotView" parent="margin/board" instance=ExtResource("5_3xj3m")]
 layout_mode = 2
-script = ExtResource("9_4c57u")
-card_scene = ExtResource("2_0xm2m")
+script = ExtResource("6_mcffj")
+card_scene = ExtResource("2_400sg")
 
 [node name="Control" type="Control" parent="margin/board"]
 layout_mode = 2
@@ -87,10 +87,10 @@ text = "Mensagem"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="PlayerView" parent="margin/board" instance=ExtResource("7_kek77")]
+[node name="PlayerView" parent="margin/board" instance=ExtResource("5_3xj3m")]
 layout_mode = 2
-script = ExtResource("10_efxa6")
-card_scene = ExtResource("2_0xm2m")
+script = ExtResource("7_2rd6h")
+card_scene = ExtResource("2_400sg")
 
 [node name="cardPlayed" type="Control" parent="."]
 layout_mode = 1
