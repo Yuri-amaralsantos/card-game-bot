@@ -1,4 +1,6 @@
-[gd_scene format=3 uid="uid://cxe81t8b6eewp"]
+[gd_scene load_steps=2 format=3 uid="uid://cxe81t8b6eewp"]
+
+[ext_resource type="Texture2D" uid="uid://xm0qnob2youq" path="res://assets/heroes/hero.png" id="1_oul6g"]
 
 [node name="PlayerView" type="HBoxContainer"]
 mouse_filter = 2
@@ -10,33 +12,57 @@ custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ColorRect" type="ColorRect" parent="Profile"]
-custom_minimum_size = Vector2(150, 150)
+[node name="MarginContainer" type="MarginContainer" parent="Profile"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="ColorRect" type="ColorRect" parent="Profile/MarginContainer"]
+custom_minimum_size = Vector2(120, 10)
 layout_mode = 2
 mouse_filter = 2
+color = Color(0.5958281, 0.5958281, 0.5958281, 1)
+
+[node name="TextureRect" type="TextureRect" parent="Profile/MarginContainer/ColorRect"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_oul6g")
 
 [node name="Stats" type="Panel" parent="Profile"]
 custom_minimum_size = Vector2(300, 150)
 layout_mode = 2
 mouse_filter = 2
 
-[node name="list" type="VBoxContainer" parent="Profile/Stats"]
+[node name="MarginContainer" type="MarginContainer" parent="Profile/Stats"]
 layout_mode = 0
-offset_left = -4.0
-offset_right = -4.0
-offset_bottom = 150.0
+offset_right = 140.0
+offset_bottom = 30.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
 
-[node name="Hp" type="Label" parent="Profile/Stats/list"]
+[node name="list" type="VBoxContainer" parent="Profile/Stats/MarginContainer"]
+layout_mode = 2
+
+[node name="Hp" type="Label" parent="Profile/Stats/MarginContainer/list"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Tests"
 
-[node name="Mana" type="Label" parent="Profile/Stats/list"]
+[node name="Mana" type="Label" parent="Profile/Stats/MarginContainer/list"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Tests"
 
-[node name="Armor" type="Label" parent="Profile/Stats/list"]
+[node name="Armor" type="Label" parent="Profile/Stats/MarginContainer/list"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Tests"

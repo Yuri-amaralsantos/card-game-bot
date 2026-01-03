@@ -11,7 +11,7 @@ signal clicked
 @onready var description_label = $Panel/descBox/DescLabel
 @onready var back_panel = $BackPanel
 @onready var main_panel = $Panel
-@onready var image_rect = $Panel/imageBox/image
+@onready var image_rect = $Panel/image
 
 func _ready():
     pressed.connect(_on_pressed)

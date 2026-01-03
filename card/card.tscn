@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://bgyh0vjy78bmg"]
 
 [ext_resource type="Script" uid="uid://c80cee18m0y2o" path="res://card/card_view.gd" id="1_kikvd"]
-[ext_resource type="Texture2D" uid="uid://bty2oym7q6bi0" path="res://assets/shield.png" id="2_trrkg"]
+[ext_resource type="Texture2D" uid="uid://bty2oym7q6bi0" path="res://assets/cards/shield.png" id="2_trrkg"]
 
 [node name="Card" type="Button"]
 custom_minimum_size = Vector2(100, 150)
