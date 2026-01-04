@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://6v637f03ojs2"]
+[gd_scene load_steps=13 format=3 uid="uid://6v637f03ojs2"]
 
 [ext_resource type="Script" uid="uid://cmpgopw2mk28w" path="res://manager/game_manager.gd" id="1_kiw3p"]
 [ext_resource type="PackedScene" uid="uid://bgyh0vjy78bmg" path="res://card/card.tscn" id="2_400sg"]
@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://bra1ald8eihil" path="res://player/bot/bot_view.gd" id="6_mcffj"]
 [ext_resource type="Script" uid="uid://dtpn0jgae36ov" path="res://player/human/player_view.gd" id="7_2rd6h"]
 [ext_resource type="Resource" uid="uid://c6bac2r51nvwy" path="res://cardDatabase/cards/defense.tres" id="7_mcffj"]
+[ext_resource type="Texture2D" uid="uid://gjybg1551wvb" path="res://assets/heroes/knight.png" id="10_mcffj"]
+[ext_resource type="Texture2D" uid="uid://xm0qnob2youq" path="res://assets/heroes/hero.png" id="12_2rd6h"]
 
 [node name="main" type="Control" node_paths=PackedStringArray("game_state", "player_view", "bot_view", "played_card_layer")]
 layout_mode = 3
@@ -26,6 +28,15 @@ player_view = NodePath("margin/board/PlayerView")
 bot_view = NodePath("margin/board/BotView")
 played_card_layer = NodePath("cardPlayed")
 played_card_scene = ExtResource("2_400sg")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.4989919, 0.63188845, 0.77449185, 1)
 
 [node name="Logic" type="Node" parent="."]
 
@@ -60,6 +71,7 @@ alignment = 1
 layout_mode = 2
 script = ExtResource("6_mcffj")
 card_scene = ExtResource("2_400sg")
+profile_texture = ExtResource("10_mcffj")
 
 [node name="Control" type="Control" parent="margin/board"]
 layout_mode = 2
@@ -91,6 +103,7 @@ vertical_alignment = 1
 layout_mode = 2
 script = ExtResource("7_2rd6h")
 card_scene = ExtResource("2_400sg")
+profile_texture = ExtResource("12_2rd6h")
 
 [node name="cardPlayed" type="Control" parent="."]
 layout_mode = 1

@@ -4,13 +4,13 @@ class_name CardDatabase
 @export var all_cards: Array[CardResource]
 
 var player_deck_def = {
-    0: 4,
-    1: 4
+    0: 8,
+    1: 8
 }
 
 var bot_deck_def = {
-    0: 4,
-    1: 4
+    0: 8,
+    1: 8
 }
 
 var card_map: Dictionary = {}

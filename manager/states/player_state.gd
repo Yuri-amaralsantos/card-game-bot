@@ -12,8 +12,8 @@ var type: PlayerType
 var deck: Array[CardResource] = []
 var hand: Array[CardResource] = []
 
-var max_hp := 5
-var hp := 5
+var max_hp := 10
+var hp := 10
 var armor := 0
 
 var max_mana := 3
