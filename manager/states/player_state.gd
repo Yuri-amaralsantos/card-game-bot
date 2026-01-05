@@ -10,6 +10,7 @@ signal defeated(player_type: PlayerType)
 var type: PlayerType
 
 var deck: Array[CardResource] = []
+var discard_pile: Array[CardResource] = []
 var hand: Array[CardResource] = []
 
 var max_hp := 10
